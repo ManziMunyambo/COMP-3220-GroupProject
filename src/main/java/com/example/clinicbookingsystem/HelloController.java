@@ -24,6 +24,8 @@ public class HelloController {
     @FXML
     private Label messageLabel;
 
+
+
     @FXML
     protected void handleLogin() {
         String enteredId = idField.getText().trim();
@@ -72,4 +74,34 @@ public class HelloController {
             messageLabel.setText("Please select a role.");
         }
     }
+
+    @FXML
+    protected void handleRegister() {
+        try {
+            String fxmlFile;
+            String windowTitle;
+
+            if (patientRadio.isSelected()) {
+                fxmlFile = "patient-register-view.fxml";
+                windowTitle = "Clinic Booking System - Patient Registration";
+            } else if (staffRadio.isSelected()) {
+                fxmlFile = "staff-register-view.fxml";
+                windowTitle = "Clinic Booking System - Staff Registration";
+            } else {
+                messageLabel.setText("Please select a role (Patient or Staff) before registering.");
+                return;
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            Stage stage = (Stage) idField.getScene().getWindow();
+            stage.setScene(new Scene(loader.load()));
+            stage.setTitle(windowTitle);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            messageLabel.setText("Failed to load registration page.");
+        }
+    }
+
+
 }

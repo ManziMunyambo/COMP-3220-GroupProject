@@ -27,6 +27,7 @@
       <RadioButton fx:id="staffRadio" mnemonicParsing="false" text="Staff" toggleGroup="$roleGroup" />
       <TextField fx:id="idField" promptText="Enter ID or Username" />
       <Button mnemonicParsing="false" onAction="#handleLogin" text="Sign In" />
+      <Button text="Register" onAction="#handleRegister"/>
       <Label fx:id="messageLabel" />
    </children>
 </VBox>
