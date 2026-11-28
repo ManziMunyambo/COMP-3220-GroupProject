@@ -20,7 +20,6 @@
     </Label>
 
     <TextField fx:id="fullNameField" promptText="Full Name" maxWidth="300.0"/>
-    <TextField fx:id="ridField" promptText="Receptionist / Staff ID (RID)" maxWidth="300.0"/>
     <TextField fx:id="usernameField" promptText="System Username" maxWidth="300.0"/>
     <PasswordField fx:id="passwordField" promptText="Create Password" maxWidth="300.0"/>
     <DatePicker fx:id="dobPicker" promptText="Date of Birth" maxWidth="300.0"/>

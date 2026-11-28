@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.stage.Stage;
+import com.example.clinicbookingsystem.model.Patient;
 
 import java.io.IOException;
 
@@ -15,6 +16,9 @@ public class PatientLoginController {
 
     @FXML
     private Label patientIdLabel;
+
+    @FXML
+    private final Database db = new Database("database/clinic.db");
 
     @FXML
     private PasswordField passwordField;
@@ -42,6 +46,22 @@ public class PatientLoginController {
 
         statusLabel.setText("");
         System.out.println("Authenticating Patient ID: " + currentPatientId);
+
+        try {
+            int pid = Integer.parseInt(currentPatientId);
+            Patient patient = db.selectPatient(pid, password);
+            if (patient != null) {
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Welcome, " + patient.getFullName() + "!");
+                // Navigate to Patient Dashboard and pass `patient`
+            } else {
+                statusLabel.setStyle("-fx-text-fill: red;");
+                statusLabel.setText("Invalid Patient ID or Password.");
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText("Patient ID must be numeric.");
+        }
     }
 
     @FXML

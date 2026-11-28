@@ -8,10 +8,14 @@ import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.stage.Stage;
+import com.example.clinicbookingsystem.model.Receptionist;
 
 import java.io.IOException;
 
 public class StaffLoginController {
+
+    @FXML
+    private final Database db = new Database("database/clinic.db");
 
     @FXML
     private Label staffIdLabel;
@@ -42,6 +46,22 @@ public class StaffLoginController {
 
         statusLabel.setText("");
         System.out.println("Authenticating Staff ID: " + currentStaffId);
+
+        try {
+            int rid = Integer.parseInt(currentStaffId);
+            Receptionist receptionist = db.selectReceptionist(rid, password);
+            if (receptionist != null) {
+                statusLabel.setStyle("-fx-text-fill: green;");
+                statusLabel.setText("Welcome, " + receptionist.getFullName() + "!");
+                // Navigate to Receptionist Dashboard and pass `receptionist`
+            } else {
+                statusLabel.setStyle("-fx-text-fill: red;");
+                statusLabel.setText("Invalid Staff ID or Password.");
+            }
+        } catch (NumberFormatException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText("Staff ID must be numeric.");
+        }
     }
 
     @FXML

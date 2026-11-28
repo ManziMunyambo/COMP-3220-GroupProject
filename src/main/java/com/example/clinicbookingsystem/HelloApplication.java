@@ -11,6 +11,7 @@ public class HelloApplication extends Application {
     private Database database = new Database("database/clinic.db");
     @Override
     public void start(Stage stage) throws IOException {
+
         database.initializeDatabase();
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);

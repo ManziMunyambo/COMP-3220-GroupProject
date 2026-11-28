@@ -21,7 +21,6 @@
             </Label>
 
             <TextField fx:id="fullNameField" promptText="Full Name" maxWidth="300.0"/>
-            <TextField fx:id="pidField" promptText="Patient ID (PID)" maxWidth="300.0"/>
             <PasswordField fx:id="passwordField" promptText="Create Password" maxWidth="300.0"/>
             <DatePicker fx:id="dobPicker" promptText="Date of Birth" maxWidth="300.0"/>
             <TextField fx:id="phoneField" promptText="Phone Number" maxWidth="300.0"/>
