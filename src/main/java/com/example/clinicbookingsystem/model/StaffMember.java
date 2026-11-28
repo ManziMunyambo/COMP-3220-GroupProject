@@ -4,17 +4,14 @@ import java.time.LocalDate;
 
 public class StaffMember extends Person{
     //attributes
-    private String staffID;
-    private String systemUsername;
+    protected String systemUsername;
 
     //constructor
-    public StaffMember(String fullName, LocalDate dateOfBirth, ContactPreference contactPreference, int id, String password, String systemUsername){
-        super(fullName, dateOfBirth, contactPreference, id, password);
-        this.staffID = staffID;
+    public StaffMember(String fullName, LocalDate dateOfBirth, int id, String password, String systemUsername){
+        super(fullName, dateOfBirth, id, password);
         this.systemUsername = systemUsername;
     }
 
     //getters
-    public String getStaffID(){return staffID;}
     public String getSystemUsername(){return systemUsername;}
 }
