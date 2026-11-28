@@ -1,4 +1,4 @@
-import com.example.clinicbookingsystem.Patient;
+package com.example.clinicbookingsystem.model;
 
 public class Note{
     //attributes

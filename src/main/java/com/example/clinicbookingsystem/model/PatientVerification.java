@@ -1,11 +1,11 @@
-import com.model.clinicbooksystem.model;
+package com.example.clinicbookingsystem.model;
 
 public class PatientVerification{
     //constructor
-    public PatientVerification{}
+    public PatientVerification(){}
 
     //methods
-    public boolean verifyPatientIdentity(AdditionalPatientInfo currentForm, AdditionalPatientInfo newForm){
+    public boolean verifyPatientIdentity(AdditionalPatientInfoForm currentForm, AdditionalPatientInfoForm newForm){
         //to be implemented later
         return true;
     }

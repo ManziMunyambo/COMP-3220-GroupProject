@@ -15,6 +15,4 @@ public abstract class Registration {
 
     //methods
     public abstract Person register();
-    public abstract boolean validateRegistration(Person person);
-    
 }
