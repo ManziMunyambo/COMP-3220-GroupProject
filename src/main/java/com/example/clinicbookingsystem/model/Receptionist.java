@@ -2,15 +2,15 @@ package com.example.clinicbookingsystem.model;
 
 import java.time.LocalDate;
 
-import com.example.clinicbookingsystem.ContactPreference;
+import com.example.clinicbookingsystem.model.Person;
+
 
 public class Receptionist extends StaffMember{
     private int deskId;
 
     //Constructor for Receptionist
-    public Receptionist(String fullName, int id, String password, LocalDate dateOfBirth, ContactPreference contactInfo,
-            String systemUsername, int deskId){
-        super(fullName, dateOfBirth, contactInfo, id, password, systemUsername);
+    public Receptionist(String fullName, int id, String password, LocalDate dateOfBirth, String systemUsername, int deskId){
+        super(fullName, dateOfBirth, id, password, systemUsername);
         this.deskId = deskId;
     }
 

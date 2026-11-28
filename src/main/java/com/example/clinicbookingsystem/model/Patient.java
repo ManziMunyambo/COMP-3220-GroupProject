@@ -7,33 +7,31 @@ import java.util.Collections;
 import java.util.List;
 import java.time.LocalDate;
 
+import com.example.clinicbookingsystem.Address;
+import com.example.clinicbookingsystem.model.Person;
+import com.example.clinicbookingsystem.Note;
+
+
 /** Patient-specific data plus the notes API already used by patient registration. */
 public class Patient extends Person {
     private Address address;
     private String email;
-    private final List<String> medicalRecords = new ArrayList<>();
+    private List<Note> notes = new ArrayList<>();
     private String familyDoctor;
     private int healthInsurance;
 
 
     //Constructor
-    public Patient(String fullName, LocalDate dateOfBirth, ContactPreference contactInfo, int id, String password, Address address,
-            String email, String familyDoctor, int healthInsurance) {
-        super(fullName, dateOfBirth, contactInfo, id, password);
+    public Patient(String fullName, LocalDate dateOfBirth, int id, String password, Address address, String email, String familyDoctor, int healthInsurance, List<Note> notes){
+        super(fullName, dateOfBirth, id, password);
         this.address = address;
         this.email = email;
         this.familyDoctor = familyDoctor;
         this.healthInsurance = healthInsurance;
+        this.notes = notes;
     }
 
-    public String getAddress() {
-        return address;
-    }
-
-    public int getPhoneNumber() {
-        return phoneNumber;
-    }
-
+    //getters
     public String getEmail() {
         return email;
     }
@@ -46,19 +44,25 @@ public class Patient extends Person {
         return healthInsurance;
     }
 
-    // Calculate age from the birth date so it does not become stale over time.
-    public int getAge() {
-        return Period.between(getDateOfBirth(), LocalDate.now()).getYears();
+    public Address getAddress(){
+        return address;
     }
 
-    public void addMedicalRecord(String record) {
-        medicalRecords.add(record);
+    public List<Note> getNotes(){
+        return notes;
     }
 
-    public List<String> getMedicalRecords() {
-        return Collections.unmodifiableList(medicalRecords);
+    //add a note to Notes
+    public void addNote(Note note){
+        Notes.add(note);
     }
 
+    //remove a note from Notes
+    public void removeNote(Note note){
+        Notes.remove(note);
+    }
+
+    /*
     //Check that the expected fullName and dateOfBirth of the patient matches the actual patient
     public Boolean verifyIdentity(String fullName, LocalDate dateOfBirth){
         if(this.fullName.equals(fullName) && this.dateOfBirth.equals(dateOfBirth)){
@@ -69,7 +73,7 @@ public class Patient extends Person {
 
     //Update address allows the Patient alone to update its own address
     private void updateAddress(Address address){
-        this.address = Address;
+        this.address = address;
     }
 
     //Request update address allows other users to request the patient to update its own address
@@ -79,12 +83,5 @@ public class Patient extends Person {
             updateAddress(address);
         }
     }
-
-    //Request update contact preference allows other users to request the patient to update its own contact info
-    public void requestUpdateContactPreference(ContactPreference contactInfo){
-        //Allow the patient to choose whether it updates its own state
-        if(!(contactInfo.getPhoneNumber().equals(""))){
-            updateContactPreference(contactInfo);
-        }
-    }
+    */
 }

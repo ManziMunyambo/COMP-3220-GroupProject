@@ -6,14 +6,12 @@ import com.example.clinicbookingsystem.*;
 public abstract class Person {
     protected final String fullName;
     protected LocalDate dateOfBirth;
-    protected ContactPreference contactInfo;
     protected final int id;
     protected final String password;
 
-    protected Person(String fullName, LocalDate dateOfBirth, ContactPreference contactInfo, int id, String password) {
+    protected Person(String fullName, LocalDate dateOfBirth, int id, String password) {
         this.fullName = fullName;
         this.dateOfBirth = dateOfBirth;
-        this.contactInfo = contactInfo;
         this.id = id;
         this.password = password;
     }
@@ -34,8 +32,8 @@ public abstract class Person {
         return dateOfBirth;
     }
 
-    //Update contact preference allows a Person to update its own contact preference
-    protected void updateContactPreference(ContactPreference contactInfo){
-        this.contactInfo = contactInfo;
+    // Calculate age from the birth date so it does not become stale over time.
+    public int getAge() {
+        return Period.between(getDateOfBirth(), LocalDate.now()).getYears();
     }
 }
