@@ -6,14 +6,17 @@ Patient
 - Password (Text)
 - Date_Of_Birth (Text)
 - Phone_Number (Text)
-- Is_Shared_Household_Line (Text)
-- Allow_Medical_Voicemail (Text)
 - Street_Address (Text)
 - City (Text)
 - Postal_Code (Text)
 - Email (Text)
 - Family_Doctor (Text)
 - Health_Insurance (Integer)
+
+PatientNote
+- Pid (Integer, Foreign Key)
+- Note_ID (Integer, Primary Key)
+- Note (Text)
 
 Receptionist
 - Full_Name (Text)

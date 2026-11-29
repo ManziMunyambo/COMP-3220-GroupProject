@@ -1,6 +1,7 @@
 package com.example.clinicbookingsystem;
 
 import com.example.clinicbookingsystem.model.Person;
+import java.sql.SQLException;
 
 /** Checks whether a person can be registered, using the database of the registration session it belongs to. */
 public abstract class RegistrationValidator {
@@ -13,5 +14,5 @@ public abstract class RegistrationValidator {
     }
 
     //methods
-    public abstract boolean validateRegistration(Person person);
+    public abstract boolean validateRegistration(Person person) throws SQLException;
 }
