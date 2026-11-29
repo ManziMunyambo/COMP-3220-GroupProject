@@ -6,15 +6,13 @@ import com.example.clinicbookingsystem.model.Person;
 
 public abstract class Registration {
     //attributes
-    protected Database database;
+    protected UserRepository repository;
     protected static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("MM-dd-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     //getters
-    public Database getDatabase(){return database;}
+    public UserRepository getRepository(){return repository;}
     public DateTimeFormatter getDateFormatter(){return DATE_FORMATTER;}
 
     //methods
     public abstract Person register();
-    public abstract boolean validateRegistration(Person person);
-    
 }

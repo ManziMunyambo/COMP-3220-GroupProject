@@ -13,14 +13,8 @@ public class Address {
         this.postalCode = postalCode;
     }
 
-    //getters    
+    //getters
     public String getStreetAddress(){return streetAddress;}
     public String getCity(){return city;}
     public String getPostalCode(){return postalCode;}
-    
-    //methods
-    public boolean isComplete(){
-        return false;
-        //fill in the body later
-    }
 }

@@ -73,6 +73,7 @@ public class HelloController {
         }else {
             messageLabel.setText("Please select a role.");
         }
+        
     }
 
     @FXML

@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class HelloApplication extends Application {
-    private Database database = new Database("database/clinic.db");
+    private UserRepository repository = new PatientRepository(new DatabaseConnection("database/clinic.db"));
     @Override
     public void start(Stage stage) throws IOException {
 
