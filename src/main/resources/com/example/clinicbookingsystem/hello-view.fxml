@@ -24,11 +24,10 @@
             <ToggleGroup fx:id="roleGroup" />
          </toggleGroup>
       </RadioButton>
-      <RadioButton fx:id="staffRadio" mnemonicParsing="false" text="Staff/Receptionist" toggleGroup="$roleGroup" />
-      <TextField fx:id="idField" promptText="Enter ID" />
-      <TextField fx:id="passwordField" promptText="Enter Password" />
+      <RadioButton fx:id="staffRadio" mnemonicParsing="false" text="Staff" toggleGroup="$roleGroup" />
+      <TextField fx:id="idField" promptText="Enter ID or Username" />
       <Button mnemonicParsing="false" onAction="#handleLogin" text="Sign In" />
-      <Button mnemonicParsing="false" text="Register" />
+      <Button text="Register" onAction="#handleRegister"/>
       <Label fx:id="messageLabel" />
    </children>
 </VBox>

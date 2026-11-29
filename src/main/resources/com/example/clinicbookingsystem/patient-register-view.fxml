@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane fitToWidth="true" prefWidth="450.0" prefHeight="550.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.clinicbookingsystem.PatientRegisterController">
+    <content>
+        <VBox alignment="CENTER" spacing="12.0">
+            <padding>
+                <Insets top="25.0" right="35.0" bottom="25.0" left="35.0"/>
+            </padding>
+
+            <Label text="Patient Registration">
+                <font>
+                    <Font name="System Bold" size="20.0"/>
+                </font>
+            </Label>
+
+            <TextField fx:id="fullNameField" promptText="Full Name" maxWidth="300.0"/>
+            <PasswordField fx:id="passwordField" promptText="Create Password" maxWidth="300.0"/>
+            <DatePicker fx:id="dobPicker" promptText="Date of Birth" maxWidth="300.0"/>
+            <TextField fx:id="phoneField" promptText="Phone Number" maxWidth="300.0"/>
+
+            <VBox spacing="6.0" maxWidth="300.0">
+                <CheckBox fx:id="sharedLineCheckBox" text="Is this a shared household phone line?"/>
+                <CheckBox fx:id="voicemailCheckBox" text="Allow medical voicemails on this number?"/>
+            </VBox>
+
+            <TextField fx:id="streetField" promptText="Street Address" maxWidth="300.0"/>
+            <TextField fx:id="cityField" promptText="City" maxWidth="300.0"/>
+            <TextField fx:id="postalCodeField" promptText="Postal Code" maxWidth="300.0"/>
+            <TextField fx:id="emailField" promptText="Email Address" maxWidth="300.0"/>
+            <TextField fx:id="doctorField" promptText="Family Doctor" maxWidth="300.0"/>
+            <TextField fx:id="insuranceField" promptText="Health Insurance Number" maxWidth="300.0"/>
+
+            <Label fx:id="statusLabel" textFill="RED" wrapText="true"/>
+
+            <HBox alignment="CENTER" spacing="15.0">
+                <Button text="Back" onAction="#onBackButtonClick"/>
+                <Button text="Register" onAction="#onRegisterButtonClick" defaultButton="true"/>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>
