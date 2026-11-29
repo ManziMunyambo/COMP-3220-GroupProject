@@ -4,11 +4,11 @@ import java.time.Period;
 
 // this is the Shared account and profile data - Patient and StaffMember are types of Person.
 public abstract class Person {
-    private final String fullName;
-    private final LocalDate dateOfBirth;
-    private final String phoneNumber;
-    private final int id;
-    private final String password;
+    protected final String fullName;
+    protected final LocalDate dateOfBirth;
+    protected final String phoneNumber;
+    protected final int id;
+    protected final String password;
 
     protected Person(String fullName, LocalDate dateOfBirth, String phoneNumber, int id, String password) {
         this.fullName = fullName;
