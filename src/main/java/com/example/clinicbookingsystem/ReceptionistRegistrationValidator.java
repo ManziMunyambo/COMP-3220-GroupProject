@@ -2,7 +2,7 @@ package com.example.clinicbookingsystem;
 
 import com.example.clinicbookingsystem.model.Person;
 import com.example.clinicbookingsystem.model.Receptionist;
-import com.example.clinicbookingsystem.StaffRegistration;
+import com.example.clinicbookingsystem.ReceptionistRegistration;
 import java.sql.SQLException;
 
 public class ReceptionistRegistrationValidator extends RegistrationValidator {
