@@ -1,4 +1,5 @@
 package com.example.clinicbookingsystem;
+import com.example.clinicbookingsystem.model.Person;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,7 +19,7 @@ public class PatientLoginController {
     private Label patientIdLabel;
 
     @FXML
-    private final Database db = new Database("database/clinic.db");
+    private final UserRepository repository = new PatientRepository(new DatabaseConnection("database/clinic.db"));
 
     @FXML
     private PasswordField passwordField;
@@ -49,7 +50,7 @@ public class PatientLoginController {
 
         try {
             int pid = Integer.parseInt(currentPatientId);
-            Patient patient = db.selectPatient(pid, password);
+            Person patient = repository.selectPerson(pid, password);
             if (patient != null) {
                 statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText("Welcome, " + patient.getFullName() + "!");

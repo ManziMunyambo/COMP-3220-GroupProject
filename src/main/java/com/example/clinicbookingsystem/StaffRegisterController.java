@@ -23,7 +23,7 @@ public class StaffRegisterController {
     @FXML private TextField deskIdField;
     @FXML private Label statusLabel;
 
-    private final Database db = new Database("database/clinic.db");
+    private final UserRepository repository = new ReceptionistRepository(new DatabaseConnection("database/clinic.db"));
 
     @FXML
     private void onRegisterButtonClick(ActionEvent event) {
@@ -51,20 +51,18 @@ public class StaffRegisterController {
         }
 
         try {
-            int assignedRid = db.generateUniqueID("Receptionist");
-            ContactPreference contactInfo = new ContactPreference(phone);
-
+            int assignedRid = repository.generateUniqueID("Receptionist");
             Receptionist newReceptionist = new Receptionist(
                     fullName,
                     assignedRid,
                     password,
                     dob,
-                    contactInfo,
+                    phone,
                     systemUsername,
                     deskId
             );
 
-            int rowsAdded = db.createReceptionist(newReceptionist);
+            int rowsAdded = repository.storePerson(newReceptionist);
             if (rowsAdded == 1) {
                 statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText("Registered! Your Staff ID (RID) is: " + assignedRid);

@@ -1,4 +1,5 @@
 package com.example.clinicbookingsystem;
+import com.example.clinicbookingsystem.model.AdditionalPatientInfoForm;
 
 import com.example.clinicbookingsystem.model.Patient;
 import javafx.event.ActionEvent;
@@ -29,7 +30,7 @@ public class PatientRegisterController {
     @FXML private TextField insuranceField;
     @FXML private Label statusLabel;
 
-    private final Database db = new Database("database/clinic.db");
+    private final UserRepository repository = new PatientRepository(new DatabaseConnection("database/clinic.db"));
 
     @FXML
     private void onRegisterButtonClick(ActionEvent event) {
@@ -46,8 +47,7 @@ public class PatientRegisterController {
         String familyDoctor = doctorField.getText().trim();
         String insuranceRaw = insuranceField.getText().trim();
 
-        if (fullName.isEmpty() || password.isEmpty() || dob == null || phone.isEmpty() ||
-                street.isEmpty() || city.isEmpty() || postalCode.isEmpty() || email.isEmpty()) {
+        if (fullName.isEmpty() || password.isEmpty() || dob == null || phone.isEmpty()) {
             statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Please fill in all required fields.");
             return;
@@ -65,23 +65,19 @@ public class PatientRegisterController {
         }
 
         try {
-            int assignedPid = db.generateUniqueID("Patient");
+            int assignedPid = repository.generateUniqueID("Patient");
             Address address = new Address(street, city, postalCode);
-            ContactPreference contactInfo = new ContactPreference(phone, isSharedLine, allowVoicemail);
-
+            AdditionalPatientInfoForm infoForm = new AdditionalPatientInfoForm(address, familyDoctor, healthInsurance, email);
             Patient newPatient = new Patient(
                     fullName,
                     dob,
-                    contactInfo,
+                    phone,
                     assignedPid,
                     password,
-                    address,
-                    email,
-                    familyDoctor,
-                    healthInsurance
+                    infoForm
             );
 
-            int result = db.createPatient(newPatient);
+            int result = repository.storePerson(newPatient);
             if (result == 1) {
                 statusLabel.setStyle("-fx-text-fill: green;");
                 statusLabel.setText("Registered! Your Patient ID (PID) is: " + assignedPid);
