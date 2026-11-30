@@ -2,7 +2,7 @@ package com.example.clinicbookingsystem;
 
 import com.example.clinicbookingsystem.model.Person;
 import com.example.clinicbookingsystem.model.Receptionist;
-import com.example.clinicbookingsystem.ReceptionistRegistration;
+
 import java.sql.SQLException;
 
 public class ReceptionistRegistrationValidator extends RegistrationValidator {
@@ -17,7 +17,7 @@ public class ReceptionistRegistrationValidator extends RegistrationValidator {
             //Check whether the receptionist already exists in the system based on name and birth date
             if(person instanceof Receptionist receptionist){
                 //Use polymorphism on the registration session
-                StaffRegistration registration = (StaffRegistration) registrationSession;
+                ReceptionistRegistration registration = (ReceptionistRegistration) registrationSession;
                 Person returnedResult = registration.getRepository().selectPersonBeforeValidation(
                         receptionist.getFullName(), receptionist.getDateOfBirth());
                 //If no receptionist was returned, validation is complete; otherwise it fails

@@ -1,5 +1,4 @@
 package com.example.clinicbookingsystem;
-import com.example.clinicbookingsystem.model.AdditionalPatientInfoForm;
 
 import com.example.clinicbookingsystem.model.Patient;
 import javafx.event.ActionEvent;
@@ -12,7 +11,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.time.LocalDate;
 
 public class PatientRegisterController {
 
@@ -34,57 +32,19 @@ public class PatientRegisterController {
 
     @FXML
     private void onRegisterButtonClick(ActionEvent event) {
-        String fullName = fullNameField.getText().trim();
-        String password = passwordField.getText();
-        LocalDate dob = dobPicker.getValue();
-        String phone = phoneField.getText().trim();
-        boolean isSharedLine = sharedLineCheckBox.isSelected();
-        boolean allowVoicemail = voicemailCheckBox.isSelected();
-        String street = streetField.getText().trim();
-        String city = cityField.getText().trim();
-        String postalCode = postalCodeField.getText().trim();
-        String email = emailField.getText().trim();
-        String familyDoctor = doctorField.getText().trim();
-        String insuranceRaw = insuranceField.getText().trim();
-
-        if (fullName.isEmpty() || password.isEmpty() || dob == null || phone.isEmpty()) {
-            statusLabel.setStyle("-fx-text-fill: red;");
-            statusLabel.setText("Please fill in all required fields.");
-            return;
-        }
-
-        int healthInsurance = 0;
-        if (!insuranceRaw.isEmpty()) {
-            try {
-                healthInsurance = Integer.parseInt(insuranceRaw);
-            } catch (NumberFormatException e) {
-                statusLabel.setStyle("-fx-text-fill: red;");
-                statusLabel.setText("Health Insurance must be a valid number.");
-                return;
-            }
-        }
+        PatientRegistration registration = new PatientRegistration(
+                repository, fullNameField, passwordField, dobPicker, phoneField,
+                streetField, cityField, postalCodeField, emailField, doctorField, insuranceField);
 
         try {
-            int assignedPid = repository.generateUniqueID("Patient");
-            Address address = new Address(street, city, postalCode);
-            AdditionalPatientInfoForm infoForm = new AdditionalPatientInfoForm(address, familyDoctor, healthInsurance, email);
-            Patient newPatient = new Patient(
-                    fullName,
-                    dob,
-                    phone,
-                    assignedPid,
-                    password,
-                    infoForm
-            );
-
-            int result = repository.storePerson(newPatient);
-            if (result == 1) {
-                statusLabel.setStyle("-fx-text-fill: green;");
-                statusLabel.setText("Registered! Your Patient ID (PID) is: " + assignedPid);
-            } else {
-                statusLabel.setStyle("-fx-text-fill: red;");
-                statusLabel.setText("Could not register patient.");
-            }
+            // register() validates the info, creates the patient in the database,
+            // then selects it back so we can show the Pid the database assigned
+            Patient newPatient = registration.register();
+            statusLabel.setStyle("-fx-text-fill: green;");
+            statusLabel.setText("Registered! Your Patient ID (PID) is: " + newPatient.getId());
+        } catch (IllegalArgumentException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText(e.getMessage());
         } catch (SQLException e) {
             statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Database error: " + e.getMessage());

@@ -11,7 +11,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.SQLException;
-import java.time.LocalDate;
 
 public class StaffRegisterController {
 
@@ -27,49 +26,18 @@ public class StaffRegisterController {
 
     @FXML
     private void onRegisterButtonClick(ActionEvent event) {
-        String fullName = fullNameField.getText().trim();
-        String systemUsername = usernameField.getText().trim();
-        String password = passwordField.getText();
-        LocalDate dob = dobPicker.getValue();
-        String phone = phoneField.getText().trim();
-        String deskIdRaw = deskIdField.getText().trim();
-
-        if (fullName.isEmpty() || systemUsername.isEmpty() || password.isEmpty() ||
-                dob == null || phone.isEmpty() || deskIdRaw.isEmpty()) {
-            statusLabel.setStyle("-fx-text-fill: red;");
-            statusLabel.setText("Please fill in all fields.");
-            return;
-        }
-
-        int deskId;
-        try {
-            deskId = Integer.parseInt(deskIdRaw);
-        } catch (NumberFormatException e) {
-            statusLabel.setStyle("-fx-text-fill: red;");
-            statusLabel.setText("Desk ID must be a valid number.");
-            return;
-        }
+        ReceptionistRegistration registration = new ReceptionistRegistration(
+                repository, fullNameField, usernameField, passwordField, dobPicker, phoneField, deskIdField);
 
         try {
-            int assignedRid = repository.generateUniqueID("Receptionist");
-            Receptionist newReceptionist = new Receptionist(
-                    fullName,
-                    assignedRid,
-                    password,
-                    dob,
-                    phone,
-                    systemUsername,
-                    deskId
-            );
-
-            int rowsAdded = repository.storePerson(newReceptionist);
-            if (rowsAdded == 1) {
-                statusLabel.setStyle("-fx-text-fill: green;");
-                statusLabel.setText("Registered! Your Staff ID (RID) is: " + assignedRid);
-            } else {
-                statusLabel.setStyle("-fx-text-fill: red;");
-                statusLabel.setText("Could not register staff member.");
-            }
+            // register() validates the info, creates the receptionist in the database,
+            // then selects it back so we can show the Rid the database assigned
+            Receptionist newReceptionist = registration.register();
+            statusLabel.setStyle("-fx-text-fill: green;");
+            statusLabel.setText("Registered! Your Staff ID (RID) is: " + newReceptionist.getId());
+        } catch (IllegalArgumentException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText(e.getMessage());
         } catch (SQLException e) {
             statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Database error: " + e.getMessage());

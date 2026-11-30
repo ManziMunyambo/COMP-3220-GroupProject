@@ -98,7 +98,7 @@ public class ReceptionistRepository extends UserRepository{
                 SELECT * 
                 FROM Receptionist R
                 WHERE R.Full_Name = ?
-                And R.dateOfBirth = ?
+                AND R.Date_Of_Birth = ?
                     """;
             //Add arguments into dynamic SQL statement
             pstmt = conn.prepareStatement(receptionistSelect);
@@ -158,22 +158,20 @@ public class ReceptionistRepository extends UserRepository{
             conn = DriverManager.getConnection(connection.getConnectionString());
             //SQL query to add patient
             String addReceptionist = """
-                    INSERT INTO Receptionist (Full_Name, Rid, Password, Date_Of_Birth, Phone_Number, System_Username, Desk_ID)
-                    Values (?, ?, ?, ?, ?, ?, ?)
+                    INSERT INTO Receptionist (Full_Name, Password, Date_Of_Birth, Phone_Number, System_Username, Desk_ID)
+                    Values (?, ?, ?, ?, ?, ?)
                     """;
-            //Add arguments to dynamic SQL
+            //Add arguments to dynamic SQL - Rid is left out so the database assigns a unique one
             pstmt = conn.prepareStatement(addReceptionist);
             pstmt.setString(1, R.getFullName());
-            //Generate a unique id to create for the receptionist
-            pstmt.setInt(2, generateUniqueID("Receptionist"));
-            pstmt.setString(3, R.getPassword());
+            pstmt.setString(2, R.getPassword());
             String passed_DOB = R.getDateOfBirth().toString();
-            pstmt.setString(4, passed_DOB);
-            pstmt.setString(5, R.getPhoneNumber());
-            pstmt.setString(6, R.getSystemUsername());
-            pstmt.setInt(7, R.getDeskId());
-            //Execute SQL query and store the number of rows impacted
-            connection.executeUpdate(pstmt);
+            pstmt.setString(3, passed_DOB);
+            pstmt.setString(4, R.getPhoneNumber());
+            pstmt.setString(5, R.getSystemUsername());
+            pstmt.setInt(6, R.getDeskId());
+            //Execute SQL query and return the number of rows added
+            return pstmt.executeUpdate();
         }catch(SQLException e){
             System.out.println("SQL Exception occurred:\n"+e);
         }finally{

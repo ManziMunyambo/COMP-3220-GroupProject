@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import com.example.clinicbookingsystem.model.Patient;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class PatientLoginController {
 
@@ -62,6 +63,9 @@ public class PatientLoginController {
         } catch (NumberFormatException e) {
             statusLabel.setStyle("-fx-text-fill: red;");
             statusLabel.setText("Patient ID must be numeric.");
+        } catch (SQLException e) {
+            statusLabel.setStyle("-fx-text-fill: red;");
+            statusLabel.setText("Database error: " + e.getMessage());
         }
     }
 

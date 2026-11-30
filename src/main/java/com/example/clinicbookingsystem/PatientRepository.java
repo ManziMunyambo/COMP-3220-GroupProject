@@ -39,31 +39,39 @@ public class PatientRepository extends UserRepository{
                 conn = DriverManager.getConnection(connection.getConnectionString());
                 //SQL query to add patient
                 String addPatient = """
-                        INSERT INTO Patient (Full_Name, Pid, Password, Date_Of_Birth, Phone_Number, Street_Address, City, Postal_Code, Email, Family_Doctor, Health_Insurance)
-                        Values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        INSERT INTO Patient (Full_Name, Password, Date_Of_Birth, Phone_Number, Street_Address, City, Postal_Code, Email, Family_Doctor, Health_Insurance)
+                        Values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                         """;
-                //Add arguments to dynamic SQL
+                //Add arguments to dynamic SQL - Pid is left out so the database assigns a unique one
                 pstmt = conn.prepareStatement(addPatient);
                 pstmt.setString(1, P.getFullName());
-                //Generate a unique integer ID for the patient
-                int pid = generateUniqueID("Patient");
-                pstmt.setInt(2, pid);
-                pstmt.setString(3, P.getPassword());
+                pstmt.setString(2, P.getPassword());
                 String birthDate = P.getDateOfBirth().toString();
-                pstmt.setString(4, birthDate);
-                pstmt.setString(5, P.getPhoneNumber());
-                pstmt.setString(8, P.getPersonalInfo().getAddress().getStreetAddress());
-                pstmt.setString(9, P.getPersonalInfo().getAddress().getCity());
-                pstmt.setString(10, P.getPersonalInfo().getAddress().getPostalCode());
-                pstmt.setString(11, P.getPersonalInfo().getEmail());
-                pstmt.setString(12, P.getPersonalInfo().getFamilyDoctor());
-                pstmt.setInt(13, P.getPersonalInfo().getHealthInsurance());
-                //Execute SQL query and store the number of rows impacted
-                connection.executeUpdate(pstmt);
+                pstmt.setString(3, birthDate);
+                pstmt.setString(4, P.getPhoneNumber());
+                pstmt.setString(5, P.getPersonalInfo().getAddress().getStreetAddress());
+                pstmt.setString(6, P.getPersonalInfo().getAddress().getCity());
+                pstmt.setString(7, P.getPersonalInfo().getAddress().getPostalCode());
+                pstmt.setString(8, P.getPersonalInfo().getEmail());
+                pstmt.setString(9, P.getPersonalInfo().getFamilyDoctor());
+                pstmt.setInt(10, P.getPersonalInfo().getHealthInsurance());
+                //Execute SQL query and store the number of rows added
+                int rowsAdded = pstmt.executeUpdate();
+                //Select the new patient to get the Pid the database assigned
+                Person stored = selectPersonBeforeValidation(P.getFullName(), P.getDateOfBirth());
+                if(stored == null){
+                    return -1;
+                }
+                int pid = stored.getId();
                 //Add medical notes to the MedicalRecord table
-                createMedicalRecord(P.getMedicalRecords(), pid);
+                if(!P.getMedicalRecords().isEmpty()){
+                    createMedicalRecord(P.getMedicalRecords(), pid);
+                }
                 //Add the notes to the PatientNote table
-                createPatientNote(P.getNotesList(), pid);
+                if(!P.getNotesList().isEmpty()){
+                    createPatientNote(P.getNotesList(), pid);
+                }
+                return rowsAdded;
             }catch(SQLException e){
                 System.out.println("SQL Exception occurred: \n"+e);
             }finally{
@@ -97,22 +105,17 @@ public class PatientRepository extends UserRepository{
             conn = DriverManager.getConnection(connection.getConnectionString());
             //Define the SQL command
             String addMedicalRecord = """
-                    INSERT INTO MedicalRecords(Pid, Record_ID, Note)
-                    Values (?, ?, ?)
+                    INSERT INTO MedicalRecords(Pid, Note)
+                    Values (?, ?)
                     """;
             pstmt = conn.prepareStatement(addMedicalRecord);
-            //Generate a unique id and then reference it rather than making lots of queries
-            int nextRecordID = generateUniqueID("MedicalRecords");
-            //Iterate through the medical records
+            //Iterate through the medical records - Record_ID is assigned by the database
             for(String medicalRecord : medicalRecords){
                 //Set the parameters for the SQL statement
                 pstmt.setInt(1, pid);
-                pstmt.setInt(2, nextRecordID);
-                pstmt.setString(3, medicalRecord);
+                pstmt.setString(2, medicalRecord);
                 //Execute the query
                 connection.executeUpdate(pstmt);
-                //Increment nextRecordID
-                nextRecordID = nextRecordID +1;
             }
             //Return 0 if successful
             return 0;
@@ -194,22 +197,17 @@ public int createPatientNote(List<Note> Notes, int pid) throws SQLException{
         conn = DriverManager.getConnection(connection.getConnectionString());
         //Define the SQL command
         String addMedicalRecord = """
-                INSERT INTO PatientNotes(Pid, Note_ID, Note)
-                Values (?, ?, ?)
+                INSERT INTO PatientNote(Pid, Note)
+                Values (?, ?)
                 """;
         pstmt = conn.prepareStatement(addMedicalRecord);
-        //Generate a unique id and then reference it rather than making lots of queries
-        int nextRecordID = generateUniqueID("PatientNote");
-        //Iterate through the notes
+        //Iterate through the notes - Note_ID is assigned by the database
         for(Note Note : Notes){
             //Set the parameters for the SQL statement
             pstmt.setInt(1, pid);
-            pstmt.setInt(2, nextRecordID);
-            pstmt.setString(3, Note.getContent());
+            pstmt.setString(2, Note.getContent());
             //Execute the query
             connection.executeUpdate(pstmt);
-            //Increment nextRecordID
-            nextRecordID = nextRecordID +1;
         }
         //Return 0 if successful
         return 0;
