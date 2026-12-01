@@ -25,11 +25,13 @@
             <DatePicker fx:id="dobPicker" promptText="Date of Birth" maxWidth="300.0"/>
             <TextField fx:id="phoneField" promptText="Phone Number" maxWidth="300.0"/>
 
+            <!-- Remove those pesky checkboxes from the UI
             <VBox spacing="6.0" maxWidth="300.0">
                 <CheckBox fx:id="sharedLineCheckBox" text="Is this a shared household phone line?"/>
                 <CheckBox fx:id="voicemailCheckBox" text="Allow medical voicemails on this number?"/>
             </VBox>
-
+            -->
+            
             <TextField fx:id="streetField" promptText="Street Address" maxWidth="300.0"/>
             <TextField fx:id="cityField" promptText="City" maxWidth="300.0"/>
             <TextField fx:id="postalCodeField" promptText="Postal Code" maxWidth="300.0"/>
